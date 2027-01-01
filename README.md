@@ -1,4 +1,12 @@
-[![Youssef Marzouk, Software Engineer. Explore my projects and open-source work in orbit.](https://youssefmarzoukk.github.io/YoussefMarzoukk/alexandria.gif)](https://youssefmarzoukk.github.io/YoussefMarzoukk/#map)
+<p align="center">
+  <a href="https://youssefmarzoukk.github.io/YoussefMarzoukk/#map" title="Explore the interactive galaxy">
+    <picture>
+      <source media="(max-width: 680px)" srcset="https://youssefmarzoukk.github.io/YoussefMarzoukk/alexandria-mobile.gif">
+      <img src="https://youssefmarzoukk.github.io/YoussefMarzoukk/alexandria.gif?v=2" width="100%" alt="Explore Youssef Marzouk’s interactive galaxy of projects, commits and merged pull requests">
+    </picture>
+  </a>
+</p>
+<p align="center"><a href="https://youssefmarzoukk.github.io/YoussefMarzoukk/#map"><strong>Explore the interactive galaxy →</strong></a></p>
 
 # Youssef Marzouk
 
