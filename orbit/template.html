@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commit Orbit · Youssef Marzouk</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color-scheme: dark;
+        background: #05091a;
+        color: #eff5ff;
+        --quiet: #a2aec9;
+        --ice: #92e3ff;
+        --mono: Consolas, 'Liberation Mono', monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+      }
+      main {
+        position: relative;
+        isolation: isolate;
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding: 26px 4vw;
+      }
+      h1,
+      p,
+      h2 {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 46px);
+        font-weight: 650;
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+      }
+      header p {
+        margin-top: 5px;
+        font: 14px var(--mono);
+        color: var(--quiet);
+      }
+      .tools,
+      .stats,
+      .group,
+      .bar {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      a {
+        text-underline-offset: 4px;
+        text-decoration: none;
+      }
+      a:hover,
+      button:hover {
+        color: var(--ice);
+      }
+      button {
+        border: 0;
+        padding: 0;
+        background: transparent;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 4px;
+      }
+      .tools,
+      .stats {
+        font-size: 14px;
+      }
+      .tools button,
+      .tools a {
+        padding: 9px 0;
+      }
+      .stats {
+        color: var(--quiet);
+      }
+      .stats b {
+        font-size: 20px;
+        font-weight: 550;
+        color: #fff;
+      }
+      .stats button {
+        border-bottom: 1px solid #92e3ff77;
+        padding: 0 0 3px;
+      }
+      #space {
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 11px;
+        padding-top: 12px;
+      }
+      .bar {
+        gap: 22px;
+        font: 14px var(--mono);
+      }
+      .bar button {
+        font:
+          600 14px system-ui,
+          sans-serif;
+        min-width: 85px;
+        text-align: left;
+      }
+      .date {
+        color: var(--quiet);
+      }
+      .group {
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      #help {
+        color: var(--quiet);
+        font-size: 14px;
+      }
+      body {
+        background: #050a19;
+      }
+      main {
+        max-width: 1920px;
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid #253152;
+        padding-block: 19px;
+      }
+      header h1 {
+        letter-spacing: -0.04em;
+        font-size: clamp(23px, 2vw, 36px);
+      }
+      header p {
+        color: #8bb4d4;
+      }
+      #stage {
+        position: relative;
+        display: grid;
+        align-items: center;
+      }
+      #space {
+        height: 100%;
+      }
+      footer {
+        border-top: 1px solid #263250;
+        gap: 15px;
+        padding-block: 19px;
+      }
+      @media (max-width: 950px) {
+        header {
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+        .stats {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+        }
+        }
+      }
+      #last {
+        color: var(--ice);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 750px) {
+        header {
+          align-items: start;
+          flex-wrap: wrap;
+          padding: 16px 5vw 0;
+        }
+        header p {
+          font-size: 12px;
+        }
+        .stats {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+        }
+        #help {
+          display: none;
+        }
+        .tools {
+          gap: 12px;
+          font-size: 13px;
+        }
+        .bar {
+          gap: 8px;
+          font-size: 12px;
+        }
+        .bar button {
+          min-width: 65px;
+          font-size: 13px;
+        }
+        .bar .date {
+          display: none;
+        }
+        .group {
+          gap: 10px;
+          font-size: 12px;
+        }
+
+        footer {
+          padding: 6px 5vw 18px;
+        }
+        header {
+          padding-bottom: 12px;
+        }
+        .tools {
+          order: 4;
+          flex-grow: 1;
+          justify-content: space-between;
+        }
+        footer .group {
+          flex-wrap: wrap;
+        }
+      }
+      #space {
+        height: 100%;
+        min-height: clamp(470px, 40vw, 660px);
+        background: radial-gradient(ellipse at 52% 0%, #171137 0%, transparent 55%), #04081a;
+      }
+      #meteors {
+        pointer-events: none;
+      }
+      #labels,
+      #cometLabels {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #space [hidden] {
+        display: none !important;
+      }
+      #detail {
+        position: absolute;
+        max-width: min(350px, 90vw);
+        pointer-events: none;
+        z-index: 2;
+        background: #091126f5;
+        padding: 12px 15px;
+        font: 14px/1.45 system-ui;
+        box-shadow: 0 10px 30px #0006;
+        border-left: 2px solid var(--accent);
+      }
+      #detail small {
+        display: block;
+        color: var(--accent);
+        font: 12px var(--mono);
+        margin-bottom: 4px;
+      }
+      .comet {
+        position: absolute;
+        transform: translate(-22px, -50%);
+        padding: 8px 8px 8px 50px;
+        pointer-events: auto;
+        min-height: 46px;
+        white-space: nowrap;
+        font: 600 15px system-ui;
+        text-shadow:
+          0 1px 5px #030717,
+          0 2px 15px #030717;
+        text-align: left;
+      }
+      .comet small {
+        font: 13px var(--mono);
+        color: var(--accent);
+        padding-left: 7px;
+      }
+      .comet span {
+        display: block;
+        color: #b6c2e0;
+        font: 13px/1.35 system-ui;
+        margin-top: 2px;
+      }
+      .comet:is(:hover, :focus-visible),
+      .comet.active {
+        color: var(--accent);
+      }
+      .comet.active span {
+        color: #fff;
+      }
+      #cometLabels {
+        transition: opacity 0.28s;
+      }
+      .planet {
+        padding: 7px 16px;
+        position: absolute;
+        transform: translate(-50%, 0);
+        white-space: nowrap;
+        pointer-events: auto;
+        text-shadow:
+          0 2px 5px #020411,
+          0 2px 14px #000;
+        font-weight: 640;
+        letter-spacing: -0.02em;
+        font-size: clamp(16px, 1.4vw, 21px);
+      }
+      .planet small {
+        display: block;
+        margin-top: 4px;
+        font: 13px var(--mono);
+        letter-spacing: 0.02em;
+        color: var(--accent);
+      }
+      .planet:hover {
+        color: var(--accent);
+      }
+      .planet:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #mapStars {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        pointer-events: none;
+      }
+      #timeSlot {
+        flex: 1;
+        min-width: 40px;
+        display: grid;
+        position: relative;
+      }
+      #time {
+        width: 100%;
+        margin: 0;
+        height: 24px;
+        cursor: pointer;
+        accent-color: #91e6ff;
+        z-index: 1;
+      }
+      #streaks {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: -3px;
+        pointer-events: none;
+      }
+      #streaks i {
+        position: absolute;
+        bottom: 0;
+        width: 4px;
+        height: 4px;
+        transform: rotate(45deg);
+        background: #dba7ff;
+        box-shadow: 0 0 8px #bc80ff;
+      }
+      #key {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      #key span {
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #key i {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d1f5ff;
+        box-shadow: 0 0 10px #7bcaff;
+      }
+      #key .loop {
+        width: 17px;
+        height: 9px;
+        border: 1px solid #78d6ff;
+        transform: rotate(-24deg);
+        box-shadow: none;
+        background: none;
+      }
+      #key .flare {
+        display: inline-block;
+        background: #e5baff;
+        border-radius: 0;
+        transform: rotate(45deg);
+        box-shadow: 0 0 10px #bc7bff;
+      }
+      #prs {
+        color: #e2c3ff;
+        border-color: #bd8cff66;
+        display: inline-flex;
+        gap: 6px;
+        align-items: baseline;
+      }
+      #prs svg {
+        width: 17px;
+        align-self: center;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+      }
+      #prs b {
+        color: inherit;
+      }
+      #prs:hover {
+        color: white;
+      }
+      #panel {
+        --accent: #d5acff;
+        position: absolute;
+        z-index: 5;
+        right: 4vw;
+        top: 50%;
+        transform: translateY(-50%);
+        width: min(408px, 40vw);
+        max-height: 91%;
+        padding: 23px 25px;
+        background: linear-gradient(
+          130deg,
+          color-mix(in srgb, var(--accent) 10%, #071128e8),
+          #070d1df5 64%
+        );
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px #0008;
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, #161d32);
+        border-radius: 17px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #465479 transparent;
+        overscroll-behavior: contain;
+      }
+      #panel .group {
+        position: sticky;
+        top: -23px;
+        margin: -4px -6px 11px;
+        padding: 4px 6px;
+        z-index: 3;
+        background: #11182c;
+      }
+      #eyebrow {
+        color: var(--accent);
+        font: 600 12px var(--mono);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      #heading {
+        font-size: clamp(22px, 2vw, 29px);
+        line-height: 1.18;
+        letter-spacing: -0.03em;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      #close {
+        font-size: 24px;
+        line-height: 1;
+        width: 32px;
+        height: 32px;
+        color: #cee0f1;
+        border-radius: 50%;
+        background: #ffffff0e;
+      }
+      #close:hover {
+        background: #ffffff20;
+      }
+      #info,
+      #meta {
+        line-height: 1.6;
+        font-size: 15px;
+        color: #c2cde2;
+        margin-top: 12px;
+      }
+      #meta {
+        color: var(--accent);
+        font: 13px/1.6 var(--mono);
+      }
+      #actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      #actions a,
+      #actions button {
+        display: inline-block;
+        font-size: 14px;
+        padding: 10px 14px;
+        border: 1px solid #ffffff30;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      #actions :first-child {
+        color: #091227;
+        background: var(--accent);
+        border-color: transparent;
+      }
+      #actions :hover {
+        border-color: var(--accent);
+        filter: brightness(1.1);
+      }
+      #list {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      #list:empty,
+      #actions:empty,
+      #meta:empty,
+      #info:empty {
+        display: none;
+      }
+      #list button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-top: 1px solid #ffffff22;
+        padding: 12px 0;
+        font: 14px/1.4 system-ui;
+      }
+      #list small {
+        display: block;
+        font: 12px/1.5 var(--mono);
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+      #pageTurn {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #ffffff25;
+        margin-top: 20px;
+        padding-top: 13px;
+        gap: 10px;
+      }
+      #pageTurn button {
+        padding: 6px;
+        font-size: 14px;
+        color: #d9e6fa;
+      }
+      #pageTurn button:hover {
+        color: var(--accent);
+      }
+      #step {
+        font: 12px var(--mono);
+        color: var(--quiet);
+      }
+      #fallback {
+        position: absolute;
+        top: 48%;
+        text-align: center;
+        padding: 10px 5vw;
+        color: var(--quiet);
+      }
+      #space.flat #mapStars {
+        z-index: -1;
+      }
+      #space.flat .planet {
+        top: 66%;
+        font-size: 14px;
+      }
+      #space.flat .planet small {
+        font-size: 12px;
+      }
+      #globe {
+        touch-action: none;
+      }
+      @media (max-aspect-ratio: 5/6) {
+        #space {
+          min-height: 610px;
+        }
+      }
+      @media (max-width: 980px) {
+        .comet {
+          font-size: 14px;
+          padding-left: 46px;
+        }
+        .comet span {
+          font-size: 12px;
+        }
+        .comet small {
+          font-size: 12px;
+        }
+        #key {
+          gap: 12px;
+        }
+        #help {
+          font-size: 12px;
+        }
+        #panel {
+          width: min(395px, 46vw);
+        }
+      }
+      @media (max-width: 750px) {
+        #space {
+          min-height: 580px;
+        }
+        #panel {
+          position: absolute;
+          left: 50%;
+          right: auto;
+          top: auto;
+          bottom: 10px;
+          transform: translateX(-50%);
+          width: min(94vw, 490px);
+          max-height: 52%;
+          padding: 14px 18px;
+          border-radius: 13px;
+        }
+        #panel .group {
+          margin-bottom: 4px;
+          top: -14px;
+        }
+        #heading {
+          font-size: 20px;
+        }
+        #meta {
+          font-size: 12px;
+          margin-top: 7px;
+        }
+        #info {
+          font-size: 14px;
+          line-height: 1.45;
+          margin-top: 6px;
+        }
+        #actions {
+          margin-top: 13px;
+        }
+        #pageTurn {
+          margin-top: 13px;
+          padding-top: 6px;
+        }
+        #pageTurn button,
+        #actions a,
+        #actions button {
+          font-size: 13px;
+        }
+        #actions a,
+        #actions button {
+          padding: 8px 11px;
+        }
+        .comet {
+          transform: translate(-50%, -21px);
+          text-align: center;
+          padding: 43px 4px 6px;
+          line-height: 1.3;
+          font-size: 12px;
+        }
+        .comet small {
+          display: block;
+          padding: 1px 0;
+          font-size: 12px;
+        }
+        .comet span {
+          display: none;
+        }
+        #key {
+          font-size: 11px;
+          display: flex;
+          justify-content: space-between;
+          width: 100%;
+          gap: 5px;
+        }
+        #key span {
+          gap: 6px;
+        }
+        #key .loop {
+          width: 13px;
+          height: 7px;
+        }
+        .planet {
+          font-size: 14px;
+          padding: 5px 6px;
+        }
+        .planet small {
+          font-size: 12px;
+        }
+        footer {
+          padding-top: 13px;
+        }
+      }
+      #journey {
+        position: absolute;
+        left: 3vw;
+        width: min(54%, 940px);
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--accent);
+        aspect-ratio: 720/340;
+        pointer-events: none;
+      }
+      #journey svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        overflow: visible;
+      }
+      #journey a {
+        position: absolute;
+        pointer-events: auto;
+        color: #fff;
+        font: 600 clamp(14px, 1.3vw, 20px) var(--mono);
+        padding-top: 12%;
+        text-align: center;
+        transform: translate(-50%, -38%);
+        white-space: nowrap;
+        top: 65%;
+        min-width: 20%;
+        text-shadow: 0 2px 8px #030515;
+      }
+      #journey a:hover {
+        text-decoration: underline;
+        color: var(--accent);
+      }
+      #journey small {
+        display: block;
+        font: 600 clamp(12px, 1vw, 16px) / 1.8 system-ui;
+        color: var(--accent);
+      }
+      #journey .issue {
+        left: 14.58%;
+      }
+      #journey .pull {
+        top: 33%;
+        left: 50%;
+        padding-top: 19%;
+        transform: translate(-50%, -42%);
+      }
+      #journey .merged {
+        left: 85.42%;
+      }
+      #space:has(#journey:not([hidden])) :is(#globe, #labels, #meteors, #cometLabels) {
+        visibility: hidden;
+      }
+      #space:has(#journey:not([hidden])) {
+        background: radial-gradient(ellipse at 30% 40%, #211442, #04081a 80%);
+        cursor: default;
+      }
+      #space:has(#journey:not([hidden])) #mapStars {
+        opacity: 0.65;
+      }
+      #mapStars {
+        transition: opacity 0.26s;
+      }
+      #delta {
+        display: flex;
+        gap: 14px;
+        font: 13px var(--mono);
+        margin-top: 17px;
+        color: #c4d4e4;
+      }
+      #delta:empty {
+        display: none;
+      }
+      .plus {
+        color: #92e9c6;
+      }
+      .minus {
+        color: #ffacb3;
+      }
+      @media (min-width: 751px) and (max-width: 980px) {
+        #journey {
+          left: 1vw;
+          width: 48%;
+        }
+      }
+      @media (max-width: 750px) {
+        #journey {
+          top: 23%;
+          left: 3%;
+          width: 94%;
+          max-height: 240px;
+        }
+        #journey a {
+          font-size: 13px;
+          transform: translate(-50%, -28%);
+          padding-top: 12%;
+        }
+        #journey .pull {
+          transform: translate(-50%, -31%);
+          padding-top: 22%;
+        }
+        #journey small {
+          font-size: 11px;
+        }
+        #delta {
+          margin-top: 7px;
+          font-size: 12px;
+        }
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -204;
+        }
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          filter: blur(5px);
+        }
+        to {
+          opacity: 1;
+          filter: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #journey svg,
+        #journey a,
+        #panel {
+          animation: reveal 0.3s ease-out;
+        }
+        main:not(.paused) #journey .flow {
+          animation: flow 3s linear infinite;
+        }
+      }
+      #nav {
+        display:flex;align-items:center; border-radius:12px; border:1px solid #92e3ff4d;
+        background:#0b142b; color:#c2dfff; font:14px var(--mono);
+      }
+      #nav button {min-height:38px;padding:0 12px}
+      #nav button:hover {background:#233854;border-radius:10px}
+      #back,#forward {font:22px system-ui; min-width:36px}
+      #projectIndex::after { content:'';display:inline-block;margin:0 0 3px 10px;border:solid var(--ice); border-width:0 1.5px 1.5px 0;padding:3px;transform:rotate(45deg)}
+      #mascot {position:absolute;bottom:16px;right:3.2vw;z-index:2}
+      main:has(#panel:not([hidden])) #mascot {display:none}
+      #pet {display:block; width:82px;height:82px; filter:drop-shadow(1px 3px 10px #76baff36)}
+      #pet:hover, #pet:focus-visible {filter:drop-shadow(1px 3px 14px #76baff70)}
+      #pilot {position:static;width:100%;height:100%;image-rendering:pixelated;touch-action:auto;pointer-events:none}
+      #speech {position:absolute; bottom:10px;right:calc(100% + 10px);width:max-content;max-width:min(318px,calc(100vw - 136px));background:#fffaf0;
+       color:#141833;font:600 14px/1.45 var(--mono);padding:14px 30px 14px 16px;box-shadow:0 5px 0 #91b5da,0 15px 26px #0007;border-radius:9px;text-wrap:pretty}
+      #speech::after {content:''; position:absolute;right:-9px;bottom:15px;border:10px solid transparent;border-right:0;border-left-color:#fffaf0}
+      #shh {position:absolute;top:2px;right:2px;color:#505879;width:26px;height:26px;font:20px system-ui}
+      #shh:hover {color:#00788a}
+      #speech :focus-visible {outline-color:#2146af}
+      @keyframes bob {from {transform:translateY(3px) rotate(-4deg)} to {transform:translateY(-5px) rotate(4deg)}}
+      @media(prefers-reduced-motion:no-preference){main:not(.paused) #pet:not(:hover,:focus-visible,[aria-expanded=true]){animation:bob 3.6s ease-in-out infinite alternate}}
+      .planet span {display:block;max-width:22vw;overflow:hidden;text-overflow:ellipsis}
+      #heading, #info, #list button {overflow-wrap:anywhere}
+      .comet span {overflow:hidden;text-overflow:ellipsis}
+      @media(min-width:751px){
+        .comet {max-width:min(30vw,270px);overflow:hidden;text-overflow:ellipsis}
+        .comet.edge {transform:translate(calc(-100% + 22px),-21px);padding:42px 20px 6px 5px;text-align:right}
+      }
+      @media(max-width:750px){
+        #mascot {bottom:6px;right:4vw}
+        #pet {width:58px;height:58px}
+
+        #nav {font-size:12px}
+        #nav button {padding:0 8px; min-width:26px}
+        #nav:has(#back:not([hidden])) #projectIndex {padding:0 2px}
+        #projectIndex::after {margin-left:7px}
+        .planet span {max-width:38vw}
+        .comet {max-width:31vw;overflow:hidden;text-overflow:ellipsis}
+        #space.flat .planet span {max-width:29vw}
+        #space.flat .planet {padding-inline:0}
+      }
+      #goldStar {
+        position: absolute;
+        bottom: 10%;
+        left: 6%;
+        display: grid;
+        place-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffad3261 0%, #ff9f321c 40%, transparent 70%);
+      }
+      #goldStar svg { width:32px; height:32px; filter:drop-shadow(0 0 5px #ffbc56); }
+      #goldStar:is(:hover,:focus-visible) svg {transform:scale(1.19);filter:drop-shadow(0 0 8px #ffcb42)}
+      main:has(#panel:not([hidden])) #goldStar {display:none}
+      @keyframes twinkle {0%,100% {opacity:.8;transform:scale(.78)} 45% {opacity:1;transform:scale(1.05)}}
+      #pass {
+        max-width:min(430px,92vw); padding:0; border:none; background:transparent; color:#151c35;
+        overflow:visible; filter:drop-shadow(0 16px 30px #0008);
+      }
+      #pass::backdrop {background:#03071899;backdrop-filter:blur(3px)}
+      .ticket {
+        border-radius:16px;
+        background:#fff4d9;
+        mask:radial-gradient(circle at 0 calc(100% - 79px),transparent 10px,#000 10.5px)
+          left center/51% 100% no-repeat,
+          radial-gradient(circle at 100% calc(100% - 79px),transparent 10px,#000 10.5px)
+          right center/51% 100% no-repeat;
+        overflow:hidden;
+      }
+      .ticketBar,.stubLabel {font:700 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+      .ticketBar {background:#ffcc67;display:flex;gap:12px;align-items:center;padding:10px 16px 10px 26px}
+      #dismissPass {margin-left:auto; width:34px; height:34px; font:24px system-ui;border-radius:50%}
+      #dismissPass:hover {background:#171d32;color:white}
+      #pass :focus-visible {outline-color:#674406;outline-offset:1px}
+      .ticketBody {padding:26px 30px 25px}
+      .stubLabel {color:#71512d}
+      #passTitle {font:750 clamp(23px,6.9vw,35px)/1.16 system-ui;letter-spacing:-.052em;margin:7px 0 15px}
+      #terms {font:16px/1.48 system-ui;text-wrap:pretty}
+      .finePrint {margin-top:12px;font:13px/1.4 var(--mono);color:#695239}
+      .ticketStub {
+        display:flex;justify-content:space-between;align-items:center;gap:18px;
+        height:79px;margin:0 14px;border-top:2px dashed #b49e77;padding:0 14px;
+      }
+      #recruiter {background:#161d37;color:#fff6db;padding:12px 17px;border-radius:8px;font:600 14px system-ui}
+      #recruiter:hover {background:#283c72}
+      .barcode {flex:1;max-width:104px;height:36px;
+        background:repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 9px, currentColor 9px 13px, transparent 13px 15px, currentColor 15px 18px, transparent 18px 19px, currentColor 19px 20px, transparent 20px 23px)}
+      @media(prefers-reduced-motion:no-preference){
+        main:not(.paused) #goldStar:not(:hover,:focus-visible) svg {animation:twinkle 2.7s ease-in-out infinite}
+        #pass[open] .ticket {animation:unfold .26s ease-out both}
+        @keyframes unfold {from {transform:translateY(8px) rotate(-3deg);opacity:0}to {transform:none;opacity:1}}
+      }
+      @media(max-width:750px){
+        #goldStar {left:auto;right:14%;bottom:auto;top:25%}
+        #speech {bottom:calc(100% + 3px);right:0;max-width:min(44vw,220px);font-size:12px;line-height:1.26;padding:8px 23px 8px 10px}
+        #speech::after {right:20px;bottom:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fffaf0}
+        .ticketBody {padding:22px}
+        .ticketBar {padding-left:18px;font-size:11px;gap:6px}
+        .ticketStub {padding:0 8px}
+      }
+      @media(min-width:751px) and (max-height:870px){
+        #mascot {bottom:8px;right:2.5vw}
+        #pet {width:68px;height:68px}
+        #speech {bottom:4px;font-size:13px;line-height:1.24;padding:9px 26px 9px 12px}
+        #speech::after {bottom:11px}
+      }
+      @media(max-width:360px) {
+        #pet {width:50px;height:50px}
+        #speech {font-size:11px}
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Commit Orbit</h1>
+          <p>@YoussefMarzoukk</p>
+        </div>
+        <nav id="nav" aria-label="Project pages">
+          <button id="back" hidden aria-label="Previous projects">‹</button>
+          <button id="projectIndex" aria-haspopup="dialog">Projects</button>
+          <button id="forward" hidden aria-label="Next projects">›</button>
+        </nav>
+        <div class="stats">
+          <span><b id="count">0</b> project commits</span>
+          <button id="prs" aria-haspopup="dialog">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="5" cy="4" r="2.3" />
+              <circle cx="5" cy="16" r="2.3" />
+              <circle cx="15" cy="12" r="2.3" />
+              <path d="M5 6V14M5 6Q6 12 13 12" /></svg
+            ><b id="prCount">0</b> merged PRs
+          </button>
+        </div>
+        <nav class="tools">
+          <button id="pause">Pause</button>
+          <a href="https://github.com/YoussefMarzoukk">GitHub ↗</a>
+        </nav>
+      </header>
+      <div id="stage">
+        <div id="space">
+          <div id="mapStars"></div>
+          <canvas
+            id="globe"
+            aria-label="Drag to rotate. Planets represent projects, rings show history, and each orbiting light opens a commit."
+          ></canvas>
+          <canvas id="meteors" aria-hidden="true"></canvas>
+          <div id="cometLabels"></div>
+          <div id="labels"></div>
+          <div id="journey" hidden></div>
+          <div id="detail" hidden></div>
+          <button id="goldStar" title="A strange signal…" aria-label="Investigate the golden star" aria-haspopup="dialog" aria-controls="pass">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" stroke="#ffdc8c" stroke-dasharray="2 5" opacity=".65"/>
+              <path d="M20 1 23 15 35 20 23 24 20 39 17 24 5 20 17 15Z" fill="#ffb44e"/>
+              <path d="M20 8 22 17 29 20 22 22 20 32 18 22 11 20 18 17Z" fill="#fffad5"/>
+              <path d="M31 3 32 7 36 8 32 9 31 13 30 9 26 8 30 7Z" fill="#ffefaf"/>
+            </svg>
+          </button>
+          <div id="mascot">
+            <button
+              id="pet"
+              aria-label="Pet the astronaut"
+              aria-expanded="false"
+              aria-controls="speech"
+              title="Pet the astronaut"
+            >
+              <canvas id="pilot" aria-hidden="true"></canvas>
+            </button>
+            <div id="speech" hidden>
+              <button id="shh" aria-label="Dismiss joke">×</button>
+              <span id="quip" role="status"></span>
+            </div>
+          </div>
+          <p id="fallback" hidden>
+            WebGL is unavailable. Use the project names and comets to explore the same changes.
+          </p>
+        </div>
+      </div>
+      <footer>
+        <div class="bar">
+          <button id="replay">↺ Replay</button>
+          <span id="start" class="date"></span>
+          <div id="timeSlot">
+            <input id="time" type="range" min="0" aria-label="GitHub history date" /><span
+              id="streaks"
+              aria-hidden="true"
+            ></span>
+          </div>
+          <output id="last" for="time"></output>
+        </div>
+        <div class="group">
+          <div id="key">
+            <span><i></i>Commit</span><span><i class="loop"></i>History</span
+            ><span><i class="flare"></i>Merged PR</span>
+          </div>
+          <span id="help"></span>
+        </div>
+      </footer>
+      <section id="panel" role="dialog" hidden aria-labelledby="heading">
+        <div class="group">
+          <span id="eyebrow"></span><button id="close" aria-label="Close activity">×</button>
+        </div>
+        <h2 id="heading"></h2>
+        <p id="meta"></p>
+        <p id="info"></p>
+        <div id="delta"></div>
+        <div id="actions"></div>
+        <ul id="list"></ul>
+        <div id="pageTurn" hidden>
+          <button id="prev">← Previous</button><span id="step"></span><button id="next">Next →</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="pass" aria-labelledby="passTitle" aria-describedby="terms">
+      <div class="ticket">
+        <div class="ticketBar">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="m12 0 2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4Z"/>
+          </svg>Commit Orbit &nbsp; / &nbsp; Hidden pass
+          <button id="dismissPass" aria-label="Close interview pass">×</button>
+        </div>
+        <div class="ticketBody">
+          <div class="stubLabel">Interview ticket &nbsp; · &nbsp; № 0001</div>
+          <h2 id="passTitle">Admit one engineer</h2>
+          <p id="terms">You found the golden star. If you’re a recruiter, you now owe <strong>Youssef Marzouk</strong> one interview.</p>
+          <p class="finePrint">Only enforceable in zero gravity.</p>
+        </div>
+        <div class="ticketStub">
+          <a id="recruiter" href="https://www.linkedin.com/in/youssefkm/" target="_blank" rel="noopener noreferrer">Say hi on LinkedIn ↗</a>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </dialog>
+    <img id="skyArt" hidden alt="" src="__ART__" />
+    <script>
+      __APP__;
+    </script>
+  </body>
+</html>
