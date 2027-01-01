@@ -1,3 +1,5 @@
+[![Youssef Marzouk, Software Engineer. Explore my projects and open-source work in orbit.](https://youssefmarzoukk.github.io/YoussefMarzoukk/alexandria.gif)](https://youssefmarzoukk.github.io/YoussefMarzoukk/#map)
+
 # Youssef Marzouk
 
 I build Java and Spring Boot services for banks at Sumerge. I led the rollout of a corporate account opening workflow, built REST APIs for document validation and used Kafka to send account status updates.
