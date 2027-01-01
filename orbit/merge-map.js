@@ -49,7 +49,6 @@ export function mergeMap(element, pr, accent) {
   for (const [index, [name, id, url]] of nodes.entries()) {
     const a = document.createElement('a');
     a.href = url;
-    a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.className = ['issue', 'pull', 'merged'][index];
     const mark = document.createElement('small');
