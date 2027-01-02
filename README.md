@@ -8,6 +8,24 @@
 </p>
 <p align="center"><a href="https://youssefmarzoukk.github.io/YoussefMarzoukk/#map"><strong>Explore the interactive galaxy →</strong></a></p>
 
+<table>
+<tbody>
+<tr>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/planet0.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>FinPay</strong> · Java &amp; Spring Boot</summary><p>I tested two simultaneous €80 transfers from a €100 account. One succeeded, one failed and €20 remained.</p><a href="https://github.com/YoussefMarzoukk/finpay-recon-platform">View project &#8599;</a></details></td>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/comet0.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>Ebitengine #4074</strong> · Windows CI</summary><p>The Windows amd64 CI job now runs <code>go test -race</code> to catch data races on that platform.</p><a href="https://github.com/hajimehoshi/ebiten/pull/4074">View merged PR &#8599;</a></details></td>
+</tr>
+<tr>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/planet1.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>RecognaAI</strong> · C# &amp; Kafka</summary><p>I stopped the publisher and the Kafka partition leader. Three uploads produced four deliveries but only three archived PDFs.</p><a href="https://github.com/YoussefMarzoukk/RecognaAI">View project &#8599;</a></details></td>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/comet1.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>WebGAL #679</strong> · Name validation</summary><p>I blocked names ending in a dot or space so users could open new project folders in Windows Explorer.</p><a href="https://github.com/OpenWebGAL/WebGAL_Terre/pull/679">View merged PR &#8599;</a></details></td>
+</tr>
+<tr>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/planet2.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>TinyRateLimiter</strong> · Java &amp; Redis</summary><p>I tested a client retrying every 100 ms. Both Redis and in-memory storage granted the next token at exactly 1,000 ms.</p><a href="https://github.com/YoussefMarzoukk/TinyRateLimiter">View project &#8599;</a></details></td>
+<td width="423" valign="top"><details><summary><picture><img src="./assets/comet2.png" width="25" height="25" align="absmiddle" alt=""></picture>&nbsp; <strong>WebGAL #680</strong> · GIF support</summary><p>I added GIFs to the editor’s image picker and verified that they play on Windows.</p><a href="https://github.com/OpenWebGAL/WebGAL_Terre/pull/680">View merged PR &#8599;</a></details></td>
+</tr>
+<tr><td colspan="2" align="center"><details><summary><picture><img src="./assets/pilot.png" width="32" height="32" align="absmiddle" alt=""></picture>&nbsp; <strong>Pet the astronaut</strong></summary><picture><source media="(max-width: 680px)" srcset="./assets/pass-small.png"><img width="100%" src="./assets/pass.png" alt="Admit one engineer. You just agreed to interview Youssef Marzouk. Only binding in zero gravity."></picture></details></td></tr>
+</tbody>
+</table>
+
 # Youssef Marzouk
 
 I build Java and Spring Boot services for banks at Sumerge. I led the rollout of a corporate account opening workflow, built REST APIs for document validation and used Kafka to send account status updates.
